@@ -1,7 +1,7 @@
-## Repo contents
-This repo contains a bunch of scripts and config files for helping out when building, running and debugging Unikraft VMs.
-* `http-server-example/`
-* `scripts/`
+## Repository contents
+This repository contains a bunch of scripts and config files for helping out when building, running and debugging Unikraft VMs.
+* `http-server-example/` - an HTTP server example which may be used for the last proposed application
+* `scripts/` - helper scripts for running the VMs
 
 ## Testing Infrastructure
 In order to run Unikraft, you would need one machine for KVM and one for Xen.
@@ -10,7 +10,7 @@ In order to run Unikraft, you would need one machine for KVM and one for Xen.
 
 Please ask the hackathon staff for host addresses.
 
-## Cloning repo
+## Cloning Unikraft repositories
 A Unikraft VM is based on the Unikraft core, its external libraries and the application code. A common project setup would group the applications and libraries in directories on the same level as the Unikraft core tree:
 ```
 my-unikraft-project
@@ -38,11 +38,11 @@ TODO add stable Unikraft config
 ## Running
 
 ### KVM
-Do make sure you have `qemu-system` installed on your system. A simple Qemu command for running would look like this
+Please make sure you have `qemu-system` installed on your Linux system. A simple Qemu command for running would look like this:
 ```
 $ qemu-system-x86_64 -enable-kvm -nographic -device isa-debug-exit -kernel <path-to-kvm-kernel>
 ```
-You can use and extend the `start-qemu.sh` script for running Qemu when more complex setups are required (e.g. running with several different devices). For example, if you want to use one network device you should also give the interface name and MAC address as parameters. At the end you can add custom Qemu parameters:
+You can use and extend the `start-qemu.sh` script for running Qemu when more complex setups are required (e.g. running with several different devices). For example, if you want to use a network device you should also give the interface name and MAC address as parameters. At the end of the command you can add custom Qemu parameters:
 ```
 $ start-qemu.sh <path-to-kvm-kernel> qemuif0 aa:bb:cc:00:00:01 -append "my application parameters" 
 ```
@@ -56,14 +56,17 @@ $ setup-bridge.sh start
 TODO
 
 ## Debugging
+Debugging a VM involves the same steps as when debugging an application remotely. With support of both hypervisor and toolstack (Qemu on KVM, `xl` on Xen), a GDB server attaches to the VM which is in the paused state after creation. Next, the GDB debugger must connect to the GDB server and unpause the VM using the `continue` command. [Here](http://unikraft.org/developers-debugging.html) is detailed information of the Unikraft debugging steps. Please note that on KVM there are some issues.
 
 ### KVM
-TODO waiting loop
+Unfortunately, we encountered different behaviors when debugging with GDB, depending on the GDB versions that were used. A fast hackish solution would be to add a busy waiting loop in the code which checks the value of flag that would be reset after connecting with GDB to the VM.
+TODO waiting loop, put patch
 
 ### Xen
+TODO try gdb server on xen machine
 
 ## Starting projects
-In order to understand the challenges raised by development and integration of new applications and libraries, we propose the following applications.
+In order to understand the challenges raised by development and integration of new applications and libraries, we propose the following applications. A good approach would be to first write the application for Linux and then trying to port it for Unikraft using the `helloworld` application as an example of how to add the Config and Makefiles.
 
 ### Daytime
 A simple TCP server running on port 13 which sends the internal VM timestamp for each connection. Testing command:
@@ -83,7 +86,7 @@ $ start-qemu.sh <path-to-kvm-kernel> qemuif-client aa:bb:cc:00:00:02 -append "ap
 ```
 
 ### HTTP server
-A HTTP server that replies with simple messages. You may use the example in this repo as a starting point.
+A HTTP server that replies with simple messages. You may use the example in `http-server-example/` as a starting point.
 
 ```
 # Starting the server
