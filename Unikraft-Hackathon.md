@@ -1,5 +1,3 @@
-# Unikraft Hackathon
-
 ## Repo contents
 This repo contains a bunch of scripts and config files for helping out when building, running and debugging Unikraft VMs.
 * `scripts/`
