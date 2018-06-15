@@ -58,6 +58,7 @@ TODO
 ## Debugging
 
 ### KVM
+TODO waiting loop
 
 ### Xen
 
