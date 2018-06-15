@@ -1,10 +1,14 @@
 ## Repo contents
 This repo contains a bunch of scripts and config files for helping out when building, running and debugging Unikraft VMs.
+* `http-server-example/`
 * `scripts/`
 
 ## Testing Infrastructure
-- `xen-guest`, `kvm-guest`
-- IP ask the organizers
+In order to run Unikraft, you would need one machine for KVM and one for Xen.
+- For KVM use `ssh xen-guest@<host>`
+- For Xen use `ssh kvm-guest@<host>`
+
+Please ask the hackathon staff for host addresses.
 
 ## Cloning repo
 A Unikraft VM is based on the Unikraft core, its external libraries and the application code. A common project setup would group the applications and libraries in directories on the same level as the Unikraft core tree:
@@ -58,6 +62,32 @@ TODO
 ### Xen
 
 ## Starting projects
+In order to understand the challenges raised by development and integration of new applications and libraries, we propose the following applications.
+
 ### Daytime
-### Echo TCP & UDP
+A simple TCP server running on port 13 which sends the internal VM timestamp for each connection. Testing command:
+```
+$ nc <server IP> 13
+   134435.981886
+```
+
+### Echo UDP/TCP client & server
+A server which either prints or sends back the same message it receives from another Unikraft VM acting as client. Testing scenario example:
+```
+# Starting the server
+$ start-qemu.sh <path-to-kvm-kernel> qemuif-server aa:bb:cc:00:00:01 -append "app=server" 
+
+# Starting the client
+$ start-qemu.sh <path-to-kvm-kernel> qemuif-client aa:bb:cc:00:00:02 -append "app=client msg='Hello World'" 
+```
+
 ### HTTP server
+A HTTP server that replies with simple messages. You may use the example in this repo as a starting point.
+
+```
+# Starting the server
+$ start-qemu.sh <path-to-kvm-kernel> qemuif aa:bb:cc:00:00:01 -append "port=8080" 
+
+# Sending a HTTP request
+$ wget http://<server IP>:8080
+```
