@@ -12,7 +12,7 @@ Please ask the hackathon staff for host addresses.
 
 ## Cloning Unikraft repositories
 A Unikraft VM is based on the Unikraft core, its external libraries and the application code. A common project setup would group the applications and libraries in directories on the same level as the Unikraft core tree:
-```
+```bash
 my-unikraft-project
 ├── apps
 │   ├── daytime
@@ -25,7 +25,7 @@ my-unikraft-project
 └── unikraft
 ```
 You can use the `unikraft-clone-repos.sh` script in order to create the starting project structure. The script clones the core repo, newlib and the `helloworld` application.
-```
+```bash
 $ unikraft-clone-repos.sh my-unikraft-project
 ```
 
@@ -39,16 +39,16 @@ TODO add stable Unikraft config
 
 ### KVM
 Please make sure you have `qemu-system` installed on your Linux system. A simple Qemu command for running would look like this:
-```
+```bash
 $ qemu-system-x86_64 -enable-kvm -nographic -device isa-debug-exit -kernel <path-to-kvm-kernel>
 ```
 You can use and extend the `start-qemu.sh` script for running Qemu when more complex setups are required (e.g. running with several different devices). For example, if you want to use a network device you should also give the interface name and MAC address as parameters. At the end of the command you can add custom Qemu parameters:
 ```
 $ start-qemu.sh <path-to-kvm-kernel> qemuif0 aa:bb:cc:00:00:01 -append "my application parameters" 
-```
+```bash
 #### Networking setup
 When using network devices, one should setup the bridge which will be used for connecting the VM network interfaces before running the VM. You can use the `setup-bridge.sh` script to create a bridge named `qemubr` and to configure the host IP on 10.0.0.1. Feel free to change the values in `config.sh` script if other configuration is desired.
-```
+```bash
 $ setup-bridge.sh start
 ```
 
@@ -56,7 +56,7 @@ $ setup-bridge.sh start
 TODO
 
 ## Debugging
-Debugging a VM involves the same steps as when debugging an application remotely. With support of both hypervisor and toolstack (Qemu on KVM, `xl` on Xen), a GDB server attaches to the VM which is in the paused state after creation. Next, the GDB debugger must connect to the GDB server and unpause the VM using the `continue` command. [Here](http://unikraft.org/developers-debugging.html) is detailed information of the Unikraft debugging steps. Please note that on KVM there are some issues.
+Debugging a VM involves the same steps as when debugging an application remotely. With support of both hypervisor and toolstack (Qemu on KVM, `xl` on Xen), a GDB server attaches to the VM which is in the paused state after creation. Next, the GDB debugger must connect to the GDB server and unpause the VM using the `continue` command. [Here](http://unikraft.org/developers-debugging.html) you can find detailed information about the debugging steps. Please note that on KVM there are some issues.
 
 ### KVM
 Unfortunately, we encountered different behaviors when debugging with GDB, depending on the GDB versions that were used. A fast hackish solution would be to add a busy waiting loop in the code which checks the value of flag that would be reset after connecting with GDB to the VM.
@@ -70,14 +70,14 @@ In order to understand the challenges raised by development and integration of n
 
 ### Daytime
 A simple TCP server running on port 13 which sends the internal VM timestamp for each connection. Testing command:
-```
+```bash
 $ nc <server IP> 13
    134435.981886
 ```
 
 ### Echo UDP/TCP client & server
 A server which either prints or sends back the same message it receives from another Unikraft VM acting as client. Testing scenario example:
-```
+```bash
 # Starting the server
 $ start-qemu.sh <path-to-kvm-kernel> qemuif-server aa:bb:cc:00:00:01 -append "app=server" 
 
@@ -88,7 +88,7 @@ $ start-qemu.sh <path-to-kvm-kernel> qemuif-client aa:bb:cc:00:00:02 -append "ap
 ### HTTP server
 A HTTP server that replies with simple messages. You may use the example in `http-server-example/` as a starting point.
 
-```
+```bash
 # Starting the server
 $ start-qemu.sh <path-to-kvm-kernel> qemuif aa:bb:cc:00:00:01 -append "port=8080" 
 
