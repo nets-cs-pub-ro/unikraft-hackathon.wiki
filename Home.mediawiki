@@ -1,6 +1,0 @@
-Welcome to the unikraft-hackathon wiki!
-
-= Test =
-test
-= Test =
-test
