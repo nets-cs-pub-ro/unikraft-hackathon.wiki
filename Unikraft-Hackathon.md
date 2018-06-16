@@ -88,7 +88,21 @@ TODO try gdb server on xen machine
 ## Starting applications
 In order to understand the challenges raised by development and integration of new applications and libraries, we propose the following applications. A good approach would be to first write the application for Linux and then trying to port it for Unikraft using the `helloworld` application as an example of how to add the Config and Makefiles.
 
-TODO change branches
+### Changing branches to "hackathon"
+In order to have access to the latest available features, we are going to use the "hackathon" branches from the Unikraft repository and its libraries.
+Open the `unikraft-clone-repos.sh` script and change the `BRANCHES` variable to "hackathon", then run the updated script.
+```bash
+$ vim unikraft-clone-repos.sh
+$ cat unikraft-clone-repos.sh | head -n 19 | tail -n 7
+BRANCH=hackathon
+
+UNIKRAFT_BRANCH=$BRANCH
+LIBS=(\
+	"newlib $BRANCH"
+        "lwip $BRANCH"
+)
+$ ./unikraft-clone-repos.sh <my-unikraft-project>
+```
 
 ### Dependencies
 The `helloworld` application uses a very minimalistic `libc` implementation called [`nolibc`](https://github.com/nets-cs-pub-ro/unikraft/tree/hackathon/lib/nolibc), which is an _internal_ Unikraft library. For the next applications, you will be using an alternative `libc` implementation called [`Newlib`](https://github.com/nets-cs-pub-ro/unikraft-lib-newlib/tree/hackathon), which is an _external_ Unikraft library. More info about `Newlib` on [Wikipedia](https://en.wikipedia.org/wiki/Newlib).
