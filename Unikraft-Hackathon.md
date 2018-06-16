@@ -187,7 +187,7 @@ $ start-qemu.sh <path-to-kvm-kernel> qemuif-client aa:bb:cc:00:00:02 -append "ap
 ```
 
 #### 3. HTTP server
-A HTTP server that replies with simple messages. You may use the example in `http-server-example/` as a starting point.
+A HTTP server that replies with simple messages. You may use the example in [`http-server-example/http_reply_once.c`](https://github.com/nets-cs-pub-ro/unikraft-hackathon/blob/master/http-server-example/http_reply_once.c) as a starting point. In [`http-server-example/http-parser/samples/test_get_request_path.c`](https://github.com/nets-cs-pub-ro/unikraft-hackathon/blob/master/http-server-example/http-parser/samples/test_get_request_path.c) you may find an example on how to use the HTTP parser.
 
 ```bash
 # Starting the server
@@ -196,4 +196,3 @@ $ start-qemu.sh <path-to-kvm-kernel> qemuif aa:bb:cc:00:00:01 -append "port=8080
 # Sending a HTTP request
 $ wget http://<VM server IP>:8080
 ```
-TODO remove getsockaddr, add parser example
