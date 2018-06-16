@@ -52,6 +52,10 @@ When using network devices, one should setup the bridge which will be used for c
 ```bash
 $ setup-bridge.sh start
 ```
+#### DHCP setup
+There is a lightweight script to help setup a DHCP server on the bridge interface.
+It written with Ubuntu/Debian in mind and configures the isc-dhcp-server package with a basic setup.
+Feel free to change IP ranges and other config parameters to suit your setup and use-case.
 
 ### Xen
 TODO
