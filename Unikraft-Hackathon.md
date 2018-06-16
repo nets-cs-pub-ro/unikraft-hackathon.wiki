@@ -43,9 +43,10 @@ Please make sure you have `qemu-system` installed on your Linux system. A simple
 $ qemu-system-x86_64 -enable-kvm -nographic -device isa-debug-exit -kernel <path-to-kvm-kernel>
 ```
 You can use and extend the `start-qemu.sh` script for running Qemu when more complex setups are required (e.g. running with several different devices). For example, if you want to use a network device you should also give the interface name and MAC address as parameters. At the end of the command you can add custom Qemu parameters:
-```
-$ start-qemu.sh <path-to-kvm-kernel> qemuif0 aa:bb:cc:00:00:01 -append "my application parameters" 
 ```bash
+$ start-qemu.sh <path-to-kvm-kernel> qemuif0 aa:bb:cc:00:00:01 -append "my application parameters" 
+```
+
 #### Networking setup
 When using network devices, one should setup the bridge which will be used for connecting the VM network interfaces before running the VM. You can use the `setup-bridge.sh` script to create a bridge named `qemubr` and to configure the host IP on 10.0.0.1. Feel free to change the values in `config.sh` script if other configuration is desired.
 ```bash
