@@ -77,13 +77,15 @@ TODO
 ## Debugging
 Debugging a VM involves the same steps as when debugging an application remotely. With support from both hypervisor and toolstack (Qemu on KVM, `xl` on Xen), a GDB server attaches to the VM which is in the paused state after creation. Next, the GDB debugger must connect to the GDB server and unpause the VM using the `continue` command. [Here](http://unikraft.org/developers-debugging.html) you can find detailed information about the debugging steps. Please note that on KVM there are some issues.
 
+### Enabling debug symbols
+Before debugging, we must ensure that the debug symbols are generated when building Unikraft. For this you have to run `make menuconfig` again and go to the _Build Options_ menu. The following need to be changed:
+* _Optimization level_: No optimizations
+* _Debugging information_: 
+  * _Debug information level_: Level 3
+* unselect _Strip final image_
+
 ### KVM
-Unfortunately, we encountered different behaviors when debugging with GDB, depending on the GDB versions that were used. A fast hackish solution would be to add a busy waiting loop in the code which checks the value of flag that would be reset after connecting with GDB to the VM.
-
-TODO waiting loop, put patch
-
-### Xen
-TODO try gdb server on xen machine
+Unfortunately, we encountered different behaviors when debugging with GDB, depending on the GDB versions that were used. A fast hackish solution would be to add a busy waiting loop in the code which checks the value of guarding variable that would be reset after connecting with GDB to the VM (e.g. the patch [`patches/0001-kvm-debug-guard.patch`](https://github.com/nets-cs-pub-ro/unikraft-hackathon/blob/master/patches/0001-kvm-debug-guard.patch) in this repo).
 
 ## Starting applications
 In order to understand the challenges raised by development and integration of new applications and libraries, we propose the following applications. A good approach would be to first write the application for Linux and then trying to port it for Unikraft using the `helloworld` application as an example of how to add the Config and Makefiles.
