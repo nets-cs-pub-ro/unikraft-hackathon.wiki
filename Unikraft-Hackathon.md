@@ -57,7 +57,7 @@ $ setup-bridge.sh start
 TODO
 
 ## Debugging
-Debugging a VM involves the same steps as when debugging an application remotely. With support of both hypervisor and toolstack (Qemu on KVM, `xl` on Xen), a GDB server attaches to the VM which is in the paused state after creation. Next, the GDB debugger must connect to the GDB server and unpause the VM using the `continue` command. [Here](http://unikraft.org/developers-debugging.html) you can find detailed information about the debugging steps. Please note that on KVM there are some issues.
+Debugging a VM involves the same steps as when debugging an application remotely. With support from both hypervisor and toolstack (Qemu on KVM, `xl` on Xen), a GDB server attaches to the VM which is in the paused state after creation. Next, the GDB debugger must connect to the GDB server and unpause the VM using the `continue` command. [Here](http://unikraft.org/developers-debugging.html) you can find detailed information about the debugging steps. Please note that on KVM there are some issues.
 
 ### KVM
 Unfortunately, we encountered different behaviors when debugging with GDB, depending on the GDB versions that were used. A fast hackish solution would be to add a busy waiting loop in the code which checks the value of flag that would be reset after connecting with GDB to the VM.
