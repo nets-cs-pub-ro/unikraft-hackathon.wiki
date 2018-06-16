@@ -5,8 +5,8 @@ This repository contains a bunch of scripts and config files for helping out whe
 
 ## Testing Infrastructure
 In order to run Unikraft, you would need one machine for KVM and one for Xen.
-- For KVM use `ssh xen-guest@<host>`
-- For Xen use `ssh kvm-guest@<host>`
+- For Xen use `ssh xen-guest@<host>`
+- For KVM use `ssh kvm-guest@<host>`
 
 Please ask the hackathon staff for host addresses.
 
@@ -24,7 +24,7 @@ my-unikraft-project
 │   └── newlib
 └── unikraft
 ```
-You can use the `unikraft-clone-repos.sh` script in order to create the starting project structure. The script clones the core repo, newlib and the `helloworld` application.
+You can use the `unikraft-clone-repos.sh` script in order to create the starting project structure. The script clones the core repository, `newlib`, `lwip` and the `helloworld` application.
 ```bash
 $ unikraft-clone-repos.sh my-unikraft-project
 ```
