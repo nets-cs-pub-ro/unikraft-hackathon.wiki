@@ -33,6 +33,16 @@ $ unikraft-clone-repos.sh my-unikraft-project
 Before building, one should configure the target application by running `make menuconfig`. Unikraft uses the same configuration system as the Linux kernel (KConfig). For now we will build only for Xen and KVM platforms.
 
 TODO Config.uk, Makefile, Makefile.uk
+
+```
+my-first-app
+├── build
+├── Config.uk
+├── main.c
+├── Makefile
+└── Makefile.uk
+```
+
 TODO add stable Unikraft config
 
 ## Running
@@ -70,17 +80,39 @@ TODO waiting loop, put patch
 ### Xen
 TODO try gdb server on xen machine
 
-## Starting projects
+## Starting applications
 In order to understand the challenges raised by development and integration of new applications and libraries, we propose the following applications. A good approach would be to first write the application for Linux and then trying to port it for Unikraft using the `helloworld` application as an example of how to add the Config and Makefiles.
 
-### Daytime
-A simple TCP server running on port 13 which sends the internal VM timestamp for each connection. Testing command:
-```bash
-$ nc <server IP> 13
-   134435.981886
+TODO change branches
+
+### Dependencies
+The `helloworld` application uses a very minimalistic `libc` implementation called [`nolibc`](https://github.com/nets-cs-pub-ro/unikraft/tree/hackathon/lib/nolibc), which is an _internal_ Unikraft library. For the next applications, you will be using an alternative `libc` implementation called [`Newlib`](https://github.com/nets-cs-pub-ro/unikraft-lib-newlib/tree/hackathon), which is an _external_ Unikraft library. More info about `Newlib` on [Wikipedia](https://en.wikipedia.org/wiki/Newlib).
+
+The applications will also need a networking stack implementation in order to enable proper connectivity. For this you will use [`lwip`](https://github.com/nets-cs-pub-ro/unikraft-lib-lwip/tree/hackathon), also an _external_ Unikraft library. More info about `lwip` on [Wikipedia](https://en.wikipedia.org/wiki/LwIP).
+
+You will need to change the Makefile of your application in order to provide the paths for the required libraries:
+```diff
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -1,6 +1,6 @@
+ UK_ROOT ?= $(PWD)/../../unikraft
+ UK_LIBS ?= $(PWD)/../../libs
+-LIBS :=
++LIBS := $(UK_LIBS)/newlib:$(UK_LIBS)/lwip
+
+ all:
+        @make -C $(UK_ROOT) A=$(PWD) L=$(LIBS)
 ```
 
-### Echo UDP/TCP client & server
+### 1. TCP server
+A simple TCP server running on port 13 which sends a "Hello World!" message on each connection. Testing command:
+```bash
+$ nc <VM server IP> 13
+Hello World!
+```
+
+### 2. Echo UDP/TCP client & server
 A server which either prints or sends back the same message it receives from another Unikraft VM acting as client. Testing scenario example:
 ```bash
 # Starting the server
@@ -90,7 +122,7 @@ $ start-qemu.sh <path-to-kvm-kernel> qemuif-server aa:bb:cc:00:00:01 -append "ap
 $ start-qemu.sh <path-to-kvm-kernel> qemuif-client aa:bb:cc:00:00:02 -append "app=client msg='Hello World'" 
 ```
 
-### HTTP server
+### 3. HTTP server
 A HTTP server that replies with simple messages. You may use the example in `http-server-example/` as a starting point.
 
 ```bash
@@ -98,6 +130,6 @@ A HTTP server that replies with simple messages. You may use the example in `htt
 $ start-qemu.sh <path-to-kvm-kernel> qemuif aa:bb:cc:00:00:01 -append "port=8080" 
 
 # Sending a HTTP request
-$ wget http://<server IP>:8080
+$ wget http://<VM server IP>:8080
 ```
 TODO remove getsockaddr, add parser example
