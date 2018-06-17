@@ -154,9 +154,10 @@ diff --git a/Makefile b/Makefile
 ```
 
 ### Configuration
-For the development of the proposed application, we will be next focusing only on KVM. So, first step will be to disable the Xen guest in the configuration menu.</br> 
-Then, from `Platform Configurations -> KVM Guest` configuration entry, enable the `Virtio Network Driver`.</br>
-Next, go to the `Library Configuration` menu and make sure that `newlib` and `lwip` are selected. After that, go to the configuration menu for `lwip` and leave only the following selected:
+For the development of the proposed application, we will be next focusing only on KVM. So, first step will be to disable the Xen guest in the configuration menu.<br/> 
+Then, from `Platform Configurations -> KVM Guest` configuration entry, enable the `Virtio Network Driver`.<br/>
+Next, go to the `Library Configuration` menu and make sure that `newlib` and `lwip` are selected. Also, check that a scheduler is selected (the only available one at this point is the Cooperative Round-Robin scheduler `ukschedcoop`).<br/>
+After that, go to the configuration menu for `lwip` and leave only the following selected:
 * `IPv4`
 * `Calculate checksum on sending`
 * `UDP support`
