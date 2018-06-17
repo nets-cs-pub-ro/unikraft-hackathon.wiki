@@ -93,7 +93,7 @@ $ xl dmesg | less
 ```
 You can use `xl` for checking the list of the current instantiated VMs by running the `xl list` command. However, your newly created VM will not be listed because it just prints a message and exits. So, lets create the VM again, but this time leaving it in paused state right after creation to be able to see it in the VM list.
 ```bash
-$ xl -p create xl.conf     # -p leaves the VM in paused state
+$ xl create -p xl.conf     # -p leaves the VM in paused state
 $ xl list
 Name                                        ID   Mem VCPUs      State   Time(s)
 Domain-0                                     0  3071    10     r-----     100.9
