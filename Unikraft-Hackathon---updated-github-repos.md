@@ -32,9 +32,9 @@ $ unikraft-clone-repos.sh my-unikraft-project
 ```
 
 We will be using the following repos:
-* for Unikraft core - the [Github fork](https://github.com/nets-cs-pub-ro/unikraft) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/unikraft.git;a=summary)
-* for `newlib` glue code - the [Github fork](https://github.com/nets-cs-pub-ro/unikraft-lib-newlib) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/newlib.git;a=summary)
-* for `lwip` glue code - the [Github fork](https://github.com/nets-cs-pub-ro/unikraft-lib-lwip) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
+* for Unikraft core - the [Github mirror](https://github.com/unikraft/unikraft) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/unikraft.git;a=summary)
+* for `newlib` glue code - the [Github mirror](https://github.com/unikraft/newlib) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/newlib.git;a=summary)
+* for `lwip` glue code - the [Github mirror](https://github.com/unikraft/lwip) of the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/libs/lwip.git;a=summary)
 * for `helloworld` application - the [upstream repo](http://xenbits.xen.org/gitweb/?p=unikraft/apps/helloworld.git;a=summary)
 
 ## Configuring
@@ -134,9 +134,9 @@ $ ./unikraft-clone-repos.sh <my-unikraft-project>
 ```
 
 ### Dependencies
-The `helloworld` application uses a very minimalistic `libc` implementation called [`nolibc`](https://github.com/nets-cs-pub-ro/unikraft/tree/hackathon/lib/nolibc), which is an _internal_ Unikraft library. For the next applications, you will be using an alternative `libc` implementation called [`Newlib`](https://github.com/nets-cs-pub-ro/unikraft-lib-newlib/tree/hackathon), which is an _external_ Unikraft library. More info about `Newlib` on [Wikipedia](https://en.wikipedia.org/wiki/Newlib).
+The `helloworld` application uses a very minimalistic `libc` implementation called [`nolibc`](https://github.com/unikraft/unikraft/tree/staging/lib/nolibc), which is an _internal_ Unikraft library. For the next applications, you will be using an alternative `libc` implementation called [`Newlib`](https://github.com/unikraft/newlib/tree/staging), which is an _external_ Unikraft library. More info about `Newlib` on [Wikipedia](https://en.wikipedia.org/wiki/Newlib).
 
-The applications will also need a networking stack implementation in order to enable proper connectivity. For this you will use [`lwip`](https://github.com/nets-cs-pub-ro/unikraft-lib-lwip/tree/hackathon), also an _external_ Unikraft library. More info about `lwip` on [Wikipedia](https://en.wikipedia.org/wiki/LwIP).
+The applications will also need a networking stack implementation in order to enable proper connectivity. For this you will use [`lwip`](https://github.com/unikraft/lwip/tree/staging), also an _external_ Unikraft library. More info about `lwip` on [Wikipedia](https://en.wikipedia.org/wiki/LwIP).
 
 You will need to change the Makefile of your application in order to provide the paths for the required libraries:
 ```diff
